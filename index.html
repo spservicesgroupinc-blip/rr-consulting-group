@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RR Consulting Group Inc. — Marketing & Business Development</title>
+    <meta
+      name="description"
+      content="RR Consulting Group Inc. is a multidisciplinary marketing and business development agency crafting high-converting brands, bespoke websites, and booking systems for salons, hospitality, wellness studios, clinics, retail, and trades—built to own with zero monthly retainers."
+    />
+    <meta
+      property="og:title"
+      content="RR Consulting Group Inc. — Marketing & Business Development"
+    />
+    <meta
+      property="og:description"
+      content="Explore client brands developed by RR Consulting Group Inc., stage your own live brand world, and review transparent built-to-own packages."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem('rr-theme');
+          if (stored === 'light') {
+            document.documentElement.classList.remove('dark');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-[var(--bg-canvas)] text-[var(--text-body)] antialiased selection:bg-[#C41E3A]/20 selection:text-[#C41E3A] dark:selection:bg-[#F43F5E]/25 dark:selection:text-[#FFE4E8]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

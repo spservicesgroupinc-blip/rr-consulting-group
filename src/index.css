@@ -1,0 +1,588 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+   RR CONSULTING GROUP INC. — EDITORIAL LUXURY FOUR-LAYER DESIGN TOKENS
+   Dark-First Drama (#0B0D12 -> #151923 -> #1C2230, "Double the Distance")
+   + Warm Alabaster Light Mode (#F9F8F6 -> #FFFFFF)
+   ============================================================================ */
+
+:root {
+  /* Layer 1 — Light Mode: Warm Editorial Alabaster */
+  --bg-canvas: #f9f8f6;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f2f0ec;
+  --bg-inset: #eae7e1;
+  --border-hairline: #e4e1da;
+  --border-strong: #cfc9be;
+
+  --text-heading: #111318;
+  --text-body: #363a45;
+  --text-muted: #686d7a;
+
+  /* Layer 2 — RR Crimson Brand Ramp (100-900) */
+  --brand-100: #ffe4e8;
+  --brand-200: #fecdd6;
+  --brand-300: #fda4b4;
+  --brand-400: #f43f5e;
+  --brand-500: #d62844;
+  --brand-600: #c41e3a;
+  --brand-700: #9f1239;
+  --brand-800: #881337;
+  --brand-900: #4c0519;
+
+  --brand-primary: var(--brand-600);
+  --brand-hover: var(--brand-500);
+  --brand-pressed: var(--brand-700);
+  --brand-tint: rgba(196, 30, 58, 0.08);
+
+  /* RR Brass Gold Architectural Hairline (from logo & rate sheet) */
+  --gold-rule: #b88622;
+  --gold-tint: rgba(184, 134, 34, 0.09);
+  --gold-text: #8b6211;
+
+  /* Layer 3 — Semantic Status Protection */
+  --status-success: #15803d;
+  --status-success-bg: #dcfce7;
+  --status-warning: #b45309;
+  --status-warning-bg: #fef3c7;
+  --status-error: #dc2626;
+  --status-error-bg: #fee2e2;
+  --status-info: #1d4ed8;
+  --status-info-bg: #dbeafe;
+
+  /* Layer 4 — OKLCH Perceptual Uniformity Data Colors */
+  --chart-1: oklch(0.58 0.16 20);
+  --chart-2: oklch(0.58 0.14 75);
+  --chart-3: oklch(0.58 0.14 155);
+  --chart-4: oklch(0.58 0.14 250);
+
+  /* Standardized Geometry & Shadows */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --shadow-soft: 0 18px 36px -14px rgba(17, 19, 24, 0.08), 0 2px 6px -1px rgba(17, 19, 24, 0.04);
+
+  /* Calibrated Spring & Momentum Curves (Zero Linear Easing) */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-pop: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dark {
+  /* Layer 1 — Dark-First Editorial Obsidian ("Double the Distance" tonal spread, zero #000000) */
+  --bg-canvas: #0b0d12;
+  --bg-surface: #151923;
+  --bg-subtle: #1c2230;
+  --bg-inset: #10131c;
+  --border-hairline: #252b3b;
+  --border-strong: #374057;
+
+  --text-heading: #f8f7f4;
+  --text-body: #d6d8df;
+  --text-muted: #9399a9;
+
+  /* Desaturated Dark Mode Accent Tokens (Step 300/400) */
+  --brand-primary: #f43f5e;
+  --brand-hover: #fb7185;
+  --brand-pressed: #e11d48;
+  --brand-tint: rgba(244, 63, 94, 0.14);
+
+  --gold-rule: #d4a443;
+  --gold-tint: rgba(212, 164, 67, 0.12);
+  --gold-text: #ebd08c;
+
+  --status-success: #4ade80;
+  --status-success-bg: rgba(34, 197, 94, 0.14);
+  --status-warning: #fbbf24;
+  --status-warning-bg: rgba(245, 158, 11, 0.14);
+  --status-error: #f87171;
+  --status-error-bg: rgba(239, 68, 68, 0.16);
+  --status-info: #60a5fa;
+  --status-info-bg: rgba(59, 130, 246, 0.14);
+
+  --chart-1: oklch(0.72 0.14 20);
+  --chart-2: oklch(0.72 0.13 75);
+  --chart-3: oklch(0.72 0.13 155);
+  --chart-4: oklch(0.72 0.13 250);
+
+  /* Dark mode communicates elevation via lighter surface tone + hairline border */
+  --shadow-soft: 0 24px 48px -20px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(248, 247, 244, 0.05);
+}
+
+@layer base {
+  html {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    font-optical-sizing: auto;
+    font-feature-settings: "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+    font-size: 16px;
+    color: var(--text-body);
+    background-color: var(--bg-canvas);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  @media (max-width: 767px) {
+    html {
+      font-size: 17px;
+    }
+  }
+
+  h1, h2, h3, h4 {
+    color: var(--text-heading);
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+
+  .dark body {
+    letter-spacing: 0.004em;
+  }
+}
+
+.font-display {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', sans-serif;
+  font-optical-sizing: auto;
+  letter-spacing: -0.035em;
+}
+
+.font-mono-num {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1, "cv02" 1, "cv03" 1, "cv04" 1, "cv11" 1;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Uploaded RR Logo Adaptive Blend:
+   In light mode, brightness/contrast lift guarantees JPEG background is true #FFFFFF so multiply dissolves cleanly.
+   In dark mode, invert(1) + hue-rotate(180deg) turns white->black (which disappears via lighten),
+   turns black lettering->crisp alabaster white, and preserves crimson red + brass gold hues. */
+.rr-logo-adaptive {
+  mix-blend-mode: multiply;
+  transition: filter 320ms var(--ease-spring), opacity 320ms var(--ease-spring);
+}
+
+.rr-logo-adaptive img {
+  filter: contrast(1.08) brightness(1.05);
+}
+
+.dark .rr-logo-adaptive {
+  mix-blend-mode: lighten;
+}
+
+.dark .rr-logo-adaptive img {
+  filter: contrast(1.18) brightness(1.06) invert(1) hue-rotate(180deg);
+}
+
+/* ============================================================================
+   MOTION CHOREOGRAPHY — CALIBRATED SPRING PHYSICS (ZERO LINEAR EASING)
+   ============================================================================ */
+
+/* ~35% Context-Preserving Parallax Backdrop (compositor-only, zero brightness filter) */
+.rr-app-shell {
+  transform-origin: center top;
+  transition:
+    transform 560ms var(--ease-spring),
+    border-radius 560ms var(--ease-spring);
+  will-change: transform;
+}
+
+.rr-app-shell[data-parallax-active="true"] {
+  transform: scale(0.95) translateY(12px);
+  border-radius: 24px;
+  overflow: hidden;
+}
+
+/* Entrance Stagger Reveal (Slow, unhurried 1250ms deceleration) */
+@keyframes rrRevealUp {
+  0% {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rr-reveal {
+  animation: rrRevealUp 1250ms var(--ease-spring) both;
+}
+
+/* Masked Headline Line Rise (Slow editorial curtain reveal) */
+@keyframes rrMaskRise {
+  0% {
+    opacity: 0;
+    transform: translateY(90%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rr-mask-line {
+  display: inline-block;
+  animation: rrMaskRise 1350ms var(--ease-spring) both;
+}
+
+/* True Zero-Flash Crossfade Layer for Hero Landing Pages (1400ms velvety dissolve + gentle drift) */
+.rr-crossfade-layer {
+  transition:
+    opacity 1400ms var(--ease-spring),
+    transform 1550ms var(--ease-spring);
+  will-change: opacity, transform;
+}
+
+/* Gentle Content Dissolve (Slow, calm fade without snapping) */
+@keyframes rrStageMorph {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.rr-stage-morph {
+  animation: rrStageMorph 1150ms var(--ease-spring) both;
+}
+
+/* Auto-Advance Tab Progress Bar (Calm 8500ms fill, zero linear easing) */
+@keyframes rrAutoProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.rr-auto-progress {
+  transform-origin: left center;
+  animation: rrAutoProgress 8500ms cubic-bezier(0.32, 0.04, 0.42, 1) forwards;
+}
+
+.rr-auto-progress[data-paused="true"] {
+  animation-play-state: paused;
+}
+
+/* Ambient Subtle Spotlight Drift (Slow 22s atmospheric breathing) */
+@keyframes rrAmbientFloat {
+  0%, 100% {
+    transform: translate3d(-2%, 0, 0) scale(1);
+    opacity: 0.55;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+    opacity: 0.82;
+  }
+}
+
+.rr-ambient-glow {
+  animation: rrAmbientFloat 22s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+  will-change: transform, opacity;
+}
+
+/* Slow, Silky Side-to-Side Pendulum Glide for Capabilities Ribbon (38s calm cycle) */
+@keyframes rrGlideSideToSide {
+  0%, 100% {
+    transform: translate3d(0%, 0, 0);
+  }
+  50% {
+    transform: translate3d(-18%, 0, 0);
+  }
+}
+
+.rr-glide-ribbon {
+  animation: rrGlideSideToSide 38s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+  will-change: transform;
+}
+
+.rr-glide-ribbon:hover,
+.rr-glide-ribbon:focus-within {
+  animation-play-state: paused;
+}
+
+/* Full-Screen Slow Scroll Fade-In & Directional Choreography */
+.rr-scroll-fade {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 1300ms var(--ease-spring),
+    transform 1350ms var(--ease-spring);
+}
+
+.rr-scroll-fade[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Slow Child Stagger Primitives Triggered by Parent [data-visible="true"] */
+.rr-stagger-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 1250ms var(--ease-spring) var(--stagger-delay, 0ms),
+    transform 1300ms var(--ease-spring) var(--stagger-delay, 0ms);
+}
+
+.rr-stagger-left {
+  opacity: 0;
+  transform: translateX(-28px) translateY(12px);
+  transition:
+    opacity 1300ms var(--ease-spring) var(--stagger-delay, 0ms),
+    transform 1350ms var(--ease-spring) var(--stagger-delay, 0ms);
+}
+
+.rr-stagger-right {
+  opacity: 0;
+  transform: translateX(28px) translateY(12px);
+  transition:
+    opacity 1300ms var(--ease-spring) var(--stagger-delay, 0ms),
+    transform 1350ms var(--ease-spring) var(--stagger-delay, 0ms);
+}
+
+.rr-line-draw {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 1550ms var(--ease-spring) var(--stagger-delay, 120ms);
+}
+
+[data-visible="true"] .rr-stagger-up,
+[data-visible="true"] .rr-stagger-left,
+[data-visible="true"] .rr-stagger-right {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+[data-visible="true"] .rr-line-draw {
+  transform: scaleX(1);
+}
+
+/* Gentle Architectural Elevation on Hover (Slow 600ms glide) */
+.rr-hover-lift {
+  transition: transform 600ms var(--ease-spring), border-color 380ms var(--ease-spring);
+}
+
+.rr-hover-lift:hover {
+  transform: translateY(-4px);
+}
+
+/* Soft Seamless Edge Fade — Dissolves bottom of landing page screenshots cleanly into the canvas */
+.rr-edge-fade-bottom {
+  -webkit-mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
+}
+
+/* Soft Left/Right Edge Fade for Horizontal Glide Ribbons */
+.rr-edge-fade-x {
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
+}
+
+/* Modal / Sheet Entrance & Backdrop */
+@keyframes rrSheetUp {
+  0% {
+    opacity: 0;
+    transform: translateY(56px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.rr-sheet-enter {
+  animation: rrSheetUp 560ms var(--ease-spring) both;
+}
+
+@keyframes rrDrawerSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(64px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.rr-drawer-enter {
+  animation: rrDrawerSlide 580ms var(--ease-spring) both;
+}
+
+@keyframes rrBackdropFade {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.rr-backdrop-enter {
+  animation: rrBackdropFade 340ms var(--ease-snappy) both;
+}
+
+/* Form Validation "Gentle Shake" (6 cycles of ±6px horizontal offset) */
+@keyframes rrGentleShake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  14% {
+    transform: translateX(-6px);
+  }
+  28% {
+    transform: translateX(6px);
+  }
+  42% {
+    transform: translateX(-6px);
+  }
+  56% {
+    transform: translateX(6px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+  84% {
+    transform: translateX(4px);
+  }
+}
+
+.rr-shake {
+  animation: rrGentleShake 480ms var(--ease-spring) both;
+}
+
+/* Bookmark Spring Pop */
+@keyframes rrSpringPop {
+  0% {
+    transform: scale(1);
+  }
+  45% {
+    transform: scale(1.26);
+  }
+  75% {
+    transform: scale(0.94);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.rr-pop {
+  animation: rrSpringPop 420ms var(--ease-pop) both;
+}
+
+/* Bidirectional Horizontal Swipe Track Utilities (Zero Scroll-Jacking) */
+@layer components {
+  .rr-swipe-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-behavior: smooth;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .rr-swipe-track::-webkit-scrollbar {
+    display: none;
+  }
+
+  .rr-swipe-item {
+    scroll-snap-align: start;
+    scroll-snap-stop: normal;
+    flex-shrink: 0;
+  }
+}
+
+/* Interactive 4-State Control Surface Utilities */
+.rr-btn-primary {
+  background-color: var(--brand-primary);
+  color: #ffffff;
+  border-radius: var(--radius-sm);
+  transition:
+    transform 160ms var(--ease-snappy),
+    background-color 180ms var(--ease-snappy),
+    box-shadow 180ms var(--ease-snappy),
+    opacity 180ms var(--ease-snappy);
+}
+
+.rr-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+}
+
+.rr-btn-primary:active:not(:disabled) {
+  background-color: var(--brand-pressed);
+  transform: scale(0.97);
+}
+
+.rr-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.rr-btn-secondary {
+  background-color: transparent;
+  color: var(--text-heading);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition:
+    transform 160ms var(--ease-snappy),
+    background-color 180ms var(--ease-snappy),
+    border-color 180ms var(--ease-snappy),
+    opacity 180ms var(--ease-snappy);
+}
+
+.rr-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-subtle);
+  border-color: var(--text-muted);
+}
+
+.rr-btn-secondary:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.rr-btn-secondary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+/* Delayed Tooltip Support (~900ms hover delay) */
+.rr-tooltip-trigger {
+  position: relative;
+}
+
+.rr-tooltip-bubble {
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px) scale(0.96);
+  transition:
+    opacity 220ms var(--ease-snappy) 0ms,
+    transform 220ms var(--ease-snappy) 0ms;
+}
+
+.rr-tooltip-trigger:hover .rr-tooltip-bubble,
+.rr-tooltip-trigger:focus-visible .rr-tooltip-bubble {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition-delay: 850ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
