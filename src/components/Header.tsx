@@ -26,7 +26,7 @@ export function Header({
           <BrandLogo size="md" />
         </a>
 
-        {/* Zone 2: 4 concise single-line navigation links */}
+        {/* Zone 2: 3 concise single-line navigation links */}
         <nav
           aria-label="Primary"
           className="hidden md:flex items-center gap-8 text-[13px] font-semibold tracking-[0.02em] text-[var(--text-muted)]"
@@ -38,16 +38,10 @@ export function Header({
             Work
           </a>
           <a
-            href="#preview-lab"
-            className="whitespace-nowrap shrink-0 py-2 text-[var(--text-body)] hover:text-[var(--text-heading)] transition-colors duration-150 relative after:absolute after:bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-[var(--brand-primary)] hover:after:w-full after:transition-all after:duration-200"
-          >
-            Brand Studio
-          </a>
-          <a
             href="#packages"
             className="whitespace-nowrap shrink-0 py-2 text-[var(--text-body)] hover:text-[var(--text-heading)] transition-colors duration-150 relative after:absolute after:bottom-1 after:left-0 after:h-[1.5px] after:w-0 after:bg-[var(--brand-primary)] hover:after:w-full after:transition-all after:duration-200"
           >
-            Packages
+            Pricing
           </a>
           <a
             href="#addons"

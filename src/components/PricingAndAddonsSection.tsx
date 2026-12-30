@@ -1,19 +1,11 @@
-import { type CSSProperties, useMemo, useRef, useState } from 'react';
+import { useState } from 'react';
+import { ArrowRight, Check, Plus, Sparkles } from 'lucide-react';
 import {
-  ArrowLeft,
-  ArrowRight,
-  Check,
-  ShieldCheck,
-  Sparkles,
-} from 'lucide-react';
-import {
-  CARE_PASS_INFO,
-  PackageId,
-  POWER_UP_ADDONS,
-  SERVICE_PACKAGES,
+  CARE_PASS_INFO, PackageId, POWER_UP_ADDONS, SERVICE_PACKAGES,
 } from '../data/rrData';
 import { calculateInvestment, formatCurrency } from '../utils/rrLogic';
-import { useRevealOnScroll } from '../utils/useRevealOnScroll';
+
+import { SwipeSection } from './SwipeSection';
 
 interface PricingAndAddonsSectionProps {
   selectedPackageId: PackageId;
@@ -23,425 +15,159 @@ interface PricingAndAddonsSectionProps {
 }
 
 export function PricingAndAddonsSection({
-  selectedPackageId,
-  selectedAddonIds,
-  onSelectPackage,
-  onToggleAddon,
+  selectedPackageId, selectedAddonIds, onSelectPackage, onToggleAddon,
 }: PricingAndAddonsSectionProps) {
-  const [includeCarePass, setIncludeCarePass] = useState(true);
-  const [activePackageSlide, setActivePackageSlide] = useState(1);
-  const packagesTrackRef = useRef<HTMLDivElement | null>(null);
-
-  const { ref: sectionRef, visible } = useRevealOnScroll<HTMLElement>(0.05);
-  const { ref: addonsRef, visible: addonsVisible } = useRevealOnScroll<HTMLDivElement>(0.06);
-
-  const breakdown = useMemo(
-    () => calculateInvestment(selectedPackageId, selectedAddonIds, includeCarePass),
-    [selectedPackageId, selectedAddonIds, includeCarePass]
-  );
-
-  const scrollPackages = (direction: -1 | 1) => {
-    const el = packagesTrackRef.current;
-    if (!el) return;
-    el.scrollBy({ left: direction * 340, behavior: 'smooth' });
-  };
-
-  const handlePackagesScroll = () => {
-    const el = packagesTrackRef.current;
-    if (!el) return;
-    const idx = Math.round(el.scrollLeft / 320);
-    setActivePackageSlide(Math.max(0, Math.min(SERVICE_PACKAGES.length - 1, idx)));
-  };
+  const [includeCarePass, setIncludeCarePass] = useState(false);
+  const breakdown = calculateInvestment(selectedPackageId, selectedAddonIds, includeCarePass);
+  const websitePackages = SERVICE_PACKAGES.filter(pkg => pkg.id === 'quick-launch' || pkg.id === 'all-in-starter');
 
   return (
-    <section
-      id="packages"
-      ref={sectionRef}
-      data-visible={visible ? 'true' : 'false'}
-      className="rr-scroll-fade overflow-x-clip border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 sm:py-26"
-    >
-      <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-10 space-y-20">
-        {/* Part 1: Open Architectural Rate Sheet Columns with Cascading Slide-Up */}
-        <div>
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
-            <div
-              className="rr-stagger-up max-w-2xl space-y-3"
-              style={{ '--stagger-delay': '40ms' } as CSSProperties}
-            >
-              <div className="flex items-center gap-3">
-                <span
-                  className="rr-line-draw h-[1.5px] w-7 bg-[var(--gold-rule)]"
-                  aria-hidden="true"
-                />
-                <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
-                  Transparent Built-to-Own Rate Sheet
-                </p>
-              </div>
-              <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[42px] sm:leading-[1.08]">
-                Packages and pricing
-              </h2>
-              <p className="text-[16px] leading-[1.6] text-[var(--text-body)]">
-                Choose a package, then add services to estimate your costs.
+    <div className="mx-auto max-w-6xl px-5 py-8 sm:py-12">
+      <div className="grid gap-8 lg:grid-cols-2 lg:gap-16">
+        <SwipeSection id="packages" title="Website pricing">
+          {websitePackages.map(pkg => (
+            <div key={pkg.id} className="contents">
+              <h3>{pkg.name}</h3>
+              <p className="price">{pkg.priceDisplay}</p>
+              <p className="terms">{pkg.cadenceLabel}</p>
+              <p className="description">
+                {pkg.id === 'quick-launch'
+                  ? 'Launch your approved design as it is. We connect your domain and set up SSL.'
+                  : 'A custom 1–3 page site, one round of edits, Google Business Profile setup, and a year of hosting and domain registration.'}
               </p>
+              <a href="#estimate" onClick={() => onSelectPackage(pkg.id)} className="action">
+                Estimate {pkg.name} <ArrowRight size={17} />
+              </a>
             </div>
-
-            <div
-              className="rr-stagger-right flex items-center gap-2.5 self-start lg:self-end"
-              style={{ '--stagger-delay': '120ms' } as CSSProperties}
-            >
-              <div className="hidden md:flex lg:hidden items-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => scrollPackages(-1)}
-                  aria-label="Scroll packages left"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] text-[var(--text-heading)]"
-                >
-                  <ArrowLeft className="h-4 w-4" />
-                </button>
-                <button
-                  type="button"
-                  onClick={() => scrollPackages(1)}
-                  aria-label="Scroll packages right"
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-[10px] border border-[var(--border-hairline)] text-[var(--text-heading)]"
-                >
-                  <ArrowRight className="h-4 w-4" />
+          ))}
+        </SwipeSection>
+        <SwipeSection id="addons" title="Add-ons">
+          {POWER_UP_ADDONS.map(addon => {
+            const active = selectedAddonIds.includes(addon.id);
+            return (
+              <div key={addon.id} className="contents">
+                <h3>{addon.name}</h3>
+                <p className="price">{addon.annualPrice ? formatCurrency(addon.setupPrice) : addon.investmentDisplay.replace(' one-time', '')}</p>
+                <p className="terms">{addon.annualPrice ? 'Setup + ' + addon.investmentDisplay.split(' + ')[1] : addon.cadenceNote}</p>
+                <p className="description">{addon.description}</p>
+                <button type="button" className="action" onClick={() => onToggleAddon(addon.id)} aria-pressed={active}>
+                  {active ? <><Check size={17} /> Remove from estimate</> : <><Plus size={17} /> Add to estimate</>}
                 </button>
               </div>
-            </div>
-          </div>
-
-          {/* Open Hairline-Top Architectural Columns (Sequential Cascade + Hover Lift) */}
-          <div
-            ref={packagesTrackRef}
-            onScroll={handlePackagesScroll}
-            className="rr-swipe-track mt-12 -mx-4 px-4 sm:-mx-6 sm:px-6 lg:mx-0 lg:px-0 lg:grid lg:grid-cols-4 gap-8 pb-3 lg:overflow-visible"
-          >
-            {SERVICE_PACKAGES.map((pkg, idx) => {
-              const selected = selectedPackageId === pkg.id;
-              const isPopular = Boolean(pkg.badgeText);
-
-              return (
-                <div
-                  key={pkg.id}
-                  className="rr-swipe-item rr-stagger-up rr-hover-lift relative flex w-[82vw] sm:w-[330px] lg:w-auto flex-col justify-between pt-6"
-                  style={
-                    {
-                      '--stagger-delay': `${180 + idx * 140}ms`,
-                    } as CSSProperties
-                  }
-                >
-                  {/* Animated Drawing Top Rule */}
-                  <span
-                    aria-hidden="true"
-                    className="rr-line-draw absolute top-0 left-0 right-0 h-[2px] transition-colors duration-500"
-                    style={
-                      {
-                        '--stagger-delay': `${220 + idx * 140}ms`,
-                        backgroundColor: selected
-                          ? 'var(--brand-primary)'
-                          : isPopular
-                            ? 'var(--gold-rule)'
-                            : 'var(--border-hairline)',
-                      } as CSSProperties
-                    }
-                  />
-
-                  <div>
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-mono-num text-xs font-semibold text-[var(--gold-text)]">
-                        {pkg.index}
-                      </span>
-                      {pkg.badgeText ? (
-                        <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--brand-primary)]">
-                          {pkg.badgeText}
-                        </span>
-                      ) : (
-                        <span className="text-[11px] text-[var(--text-muted)]">
-                          Built to Own
-                        </span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-2 font-display text-xl font-bold text-[var(--text-heading)]">
-                      {pkg.name}
-                    </h3>
-
-                    <div className="mt-3 border-b border-[var(--border-hairline)] pb-4">
-                      <span className="font-mono-num text-2xl sm:text-[28px] font-bold text-[var(--text-heading)]">
-                        {pkg.priceDisplay}
-                      </span>
-                    </div>
-
-                    <p className="mt-3 text-xs font-semibold text-[var(--text-heading)]">
-                      {pkg.cadenceLabel}
-                    </p>
-                    <p className="mt-2 text-sm leading-[1.55] text-[var(--text-body)]">
-                      {pkg.summary}
-                    </p>
-
-                    {/* Deliverables Receipt List */}
-                    <div className="mt-5 divide-y divide-[var(--border-hairline)] border-t border-[var(--border-hairline)] text-xs">
-                      {pkg.deliverables.map((row) => (
-                        <div
-                          key={row.label}
-                          className="flex items-center justify-between gap-2 py-2.5"
-                        >
-                          <span className="text-[var(--text-body)]">{row.label}</span>
-                          <span className="font-mono-num font-semibold text-[var(--text-heading)] shrink-0">
-                            {row.detail}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-
-                  <div className="mt-6 pt-2">
-                    <button
-                      type="button"
-                      onClick={() => onSelectPackage(pkg.id)}
-                      aria-pressed={selected}
-                      className={`inline-flex h-11 w-full items-center justify-center gap-2 rounded-[10px] px-4 text-sm font-semibold transition-all duration-200 active:scale-[0.97] ${
-                        selected
-                          ? 'bg-[var(--brand-primary)] text-white'
-                          : 'rr-btn-secondary'
-                      }`}
-                    >
-                      {selected ? (
-                        <>
-                          <Check className="h-4 w-4" />
-                          <span>Selected in Estimator</span>
-                        </>
-                      ) : (
-                        <span>Select {pkg.name}</span>
-                      )}
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-
-          {/* Mobile swipe dots */}
-          <div className="mt-2 flex items-center gap-1.5 lg:hidden" aria-hidden="true">
-            {SERVICE_PACKAGES.map((pkg, idx) => (
-              <span
-                key={pkg.id}
-                className="h-1.5 rounded-full transition-all duration-300"
-                style={{
-                  width: idx === activePackageSlide ? '24px' : '6px',
-                  backgroundColor:
-                    idx === activePackageSlide
-                      ? 'var(--brand-primary)'
-                      : 'var(--border-strong)',
-                  transitionTimingFunction: 'var(--ease-spring)',
-                }}
-              />
-            ))}
-          </div>
-
-          {/* Optional Year 2+ Care Pass Open Strip */}
-          <div
-            className="rr-stagger-up mt-10 flex flex-col gap-4 border-t border-b border-[var(--border-hairline)] py-5 sm:flex-row sm:items-center sm:justify-between"
-            style={{ '--stagger-delay': '420ms' } as CSSProperties}
-          >
-            <div className="flex items-start gap-3">
-              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--gold-text)]" />
-              <div className="space-y-1">
-                <p className="text-sm font-bold text-[var(--text-heading)]">
-                  {CARE_PASS_INFO.name} ({CARE_PASS_INFO.priceDisplay})
-                </p>
-                <p className="text-xs sm:text-sm leading-relaxed text-[var(--text-body)]">
-                  {CARE_PASS_INFO.summary}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              role="switch"
-              aria-checked={includeCarePass}
-              onClick={() => setIncludeCarePass((v) => !v)}
-              className={`h-11 shrink-0 rounded-[10px] border px-4 text-xs font-semibold transition-all active:scale-[0.97] ${
-                includeCarePass
-                  ? 'border-[var(--gold-rule)] text-[var(--text-heading)]'
-                  : 'border-[var(--border-strong)] text-[var(--text-muted)]'
-              }`}
-            >
-              {includeCarePass ? 'Included in Year 2 Est.' : 'Care Pass excluded'}
-            </button>
-          </div>
-        </div>
-
-        {/* Part 2: Optional Power-Up Add-Ons + Open Project estimate (Dedicated Scroll Reveal) */}
-        <div
-          id="addons"
-          ref={addonsRef}
-          data-visible={addonsVisible ? 'true' : 'false'}
-          className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start"
-        >
-          {/* Left 7 Columns: 5 Published Power-Up Add-Ons Cascading Up */}
-          <div className="lg:col-span-7 space-y-5">
-            <div
-              className="rr-stagger-up space-y-2"
-              style={{ '--stagger-delay': '30ms' } as CSSProperties}
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[var(--gold-text)]">
-                Optional Power-Up Add-Ons
-              </p>
-              <h3 className="font-display text-2xl sm:text-3xl font-bold text-[var(--text-heading)]">
-                Automate bookings, reviews & after-hours leads.
-              </h3>
-              <p className="text-sm text-[var(--text-body)]">
-                Select services to include in your estimate.
-              </p>
-            </div>
-
-            <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
-              {POWER_UP_ADDONS.map((addon, idx) => {
-                const active = selectedAddonIds.includes(addon.id);
-                return (
-                  <div
-                    key={addon.id}
-                    className="rr-stagger-left py-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between transition-colors duration-200"
-                    style={
-                      {
-                        '--stagger-delay': `${140 + idx * 120}ms`,
-                      } as CSSProperties
-                    }
-                  >
-                    <div className="space-y-1.5 pr-2">
-                      <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                        <h4 className="text-base font-bold text-[var(--text-heading)]">
-                          {addon.name}
-                        </h4>
-                        <span className="font-mono-num text-xs font-semibold text-[var(--gold-text)]">
-                          {addon.investmentDisplay}
-                        </span>
-                        <span className="text-xs text-[var(--text-muted)]">
-                          · {addon.cadenceNote}
-                        </span>
-                      </div>
-                      <p className="text-sm leading-relaxed text-[var(--text-body)]">
-                        {addon.description}
-                      </p>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => onToggleAddon(addon.id)}
-                      aria-pressed={active}
-                      className={`inline-flex h-11 shrink-0 items-center justify-center gap-1.5 rounded-[10px] border px-4 text-xs font-semibold transition-all duration-200 active:scale-[0.96] sm:min-w-[116px] ${
-                        active
-                          ? 'border-[var(--brand-primary)] bg-[var(--brand-primary)] text-white'
-                          : 'border-[var(--border-strong)] bg-transparent text-[var(--text-heading)] hover:border-[var(--text-muted)]'
-                      }`}
-                    >
-                      {active ? (
-                        <>
-                          <Check className="h-3.5 w-3.5" />
-                          <span>Added</span>
-                        </>
-                      ) : (
-                        <span>Add Power-Up</span>
-                      )}
-                    </button>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
-
-          {/* Right 5 Columns: Sticky Investment Receipt Sliding In From Right */}
-          <div
-            id="estimate" className="scroll-mt-24 rr-stagger-right lg:col-span-5 lg:sticky lg:top-24 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10 space-y-5"
-            style={{ '--stagger-delay': '180ms' } as CSSProperties}
-          >
-            <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
-                  Project estimate
-                </p>
-                <h4 className="mt-0.5 font-display text-2xl font-bold text-[var(--text-heading)]">
-                  {breakdown.packageName}
-                </h4>
-              </div>
-              <Sparkles className="h-5 w-5 text-[var(--gold-rule)]" />
-            </div>
-
-            <div className="divide-y divide-[var(--border-hairline)] text-sm">
-              <div className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-[var(--text-body)]">
-                  Base Package ({breakdown.packageName})
-                </span>
-                <span className="font-mono-num font-semibold text-[var(--text-heading)]">
-                  {formatCurrency(breakdown.packageBase)}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 py-2.5">
-                <span className="text-[var(--text-body)]">
-                  Selected Power-Ups ({breakdown.selectedAddonNames.length})
-                </span>
-                <span className="font-mono-num font-semibold text-[var(--text-heading)]">
-                  {formatCurrency(breakdown.addonsSetupTotal)}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 py-3">
-                <span className="font-semibold text-[var(--text-heading)]">
-                  Estimated Year 1 Total
-                </span>
-                <span
-                  data-testid="estimator-year-one-total"
-                  className="font-mono-num text-2xl font-bold text-[var(--text-heading)]"
-                >
-                  {formatCurrency(breakdown.yearOneTotal)}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                <span className="text-[var(--text-muted)]">Payment terms</span>
-                <span className="font-medium text-[var(--text-body)] text-right">
-                  {breakdown.splitPaymentLabel}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                <span className="text-[var(--text-muted)]">
-                  Estimated year 2 renewal
-                </span>
-                <span className="font-mono-num font-semibold text-[var(--text-heading)]">
-                  {breakdown.yearTwoOptionalTotal > 0
-                    ? `${formatCurrency(breakdown.yearTwoOptionalTotal)}/yr`
-                    : '$0 (Clean Self-Host Handoff)'}
-                </span>
-              </div>
-
-              <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                <span className="text-[var(--text-muted)]">
-                  {breakdown.selectedAddonNames.join(' · ') || 'No add-ons selected'}
-                </span>
-              </div>
-            </div>
-            <p className="text-xs text-[var(--text-muted)]">
-              Estimates use the starting package and renewal rates, $300 for online booking and the one-time review option. Annual add-on fees appear in year two.
-            </p>
-            <div className="space-y-2.5 pt-1">
-              <button
-                type="button"
-                onClick={() => window.print()}
-                className="rr-btn-primary group inline-flex h-12 w-full items-center justify-center gap-2 px-5 text-sm font-semibold"
-              >
-                <span>Print or save estimate</span>
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-              </button>
-              <p className="text-xs text-[var(--text-muted)]">
-                Choose Save as PDF in your print dialog to keep a copy.
-              </p>
-            </div>
-          </div>
-        </div>
+            );
+          })}
+        </SwipeSection>
       </div>
-    </section>
+
+      <section id="estimate" aria-label="Project estimate" className="mx-auto mt-8 max-w-2xl scroll-mt-20 space-y-5 border-t border-[var(--border-hairline)] pt-8">
+
+        <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
+              Project estimate
+            </p>
+            <h4 className="mt-0.5 font-display text-2xl font-bold text-[var(--text-heading)]">
+              {breakdown.packageName}
+            </h4>
+          </div>
+          <Sparkles className="h-5 w-5 text-[var(--gold-rule)]" />
+        </div>
+
+        <div className="print:hidden space-y-3">
+          <label className="block text-sm">
+            Package
+            <select className="mt-1 block w-full rounded-lg border border-[var(--border-strong)] bg-[var(--bg-surface)] p-3"
+              value={selectedPackageId} onChange={event => onSelectPackage(event.target.value as PackageId)}>
+              {SERVICE_PACKAGES.map(pkg => (
+                <option key={pkg.id} value={pkg.id}>{pkg.name} · {pkg.priceDisplay}</option>
+              ))}
+            </select>
+          </label>
+          {!websitePackages.some(pkg => pkg.id === selectedPackageId) && (
+            <p className="text-sm">{SERVICE_PACKAGES.find(pkg => pkg.id === selectedPackageId)?.summary}</p>
+          )}
+          {selectedPackageId !== 'partner-custom' && (
+            <label className="flex cursor-pointer items-start gap-2 text-sm">
+              <input className="mt-1" type="checkbox" checked={includeCarePass}
+                onChange={event => setIncludeCarePass(event.target.checked)} />
+              <span>{CARE_PASS_INFO.name} ({CARE_PASS_INFO.priceDisplay})
+                <span className="mt-1 block text-xs text-[var(--text-muted)]">{CARE_PASS_INFO.summary}</span>
+              </span>
+            </label>
+          )}
+        </div>
+        <div className="divide-y divide-[var(--border-hairline)] text-sm">
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <span className="text-[var(--text-body)]">
+              Base Package ({breakdown.packageName})
+            </span>
+            <span className="font-mono-num font-semibold text-[var(--text-heading)]">
+              {formatCurrency(breakdown.packageBase)}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 py-2.5">
+            <span className="text-[var(--text-body)]">
+              Selected add-ons ({breakdown.selectedAddonNames.length})
+            </span>
+            <span className="font-mono-num font-semibold text-[var(--text-heading)]">
+              {formatCurrency(breakdown.addonsSetupTotal)}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 py-3">
+            <span className="font-semibold text-[var(--text-heading)]">
+              Estimated Year 1 Total
+            </span>
+            <span
+              data-testid="estimator-year-one-total"
+              className="font-mono-num text-2xl font-bold text-[var(--text-heading)]"
+            >
+              {formatCurrency(breakdown.yearOneTotal)}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
+            <span className="text-[var(--text-muted)]">Payment terms</span>
+            <span className="font-medium text-[var(--text-body)] text-right">
+              {breakdown.splitPaymentLabel}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
+            <span className="text-[var(--text-muted)]">
+              Estimated year 2 renewal
+            </span>
+            <span className="font-mono-num font-semibold text-[var(--text-heading)]">
+              {breakdown.yearTwoOptionalTotal > 0
+                ? `${formatCurrency(breakdown.yearTwoOptionalTotal)}/yr`
+                : '$0 (Clean Self-Host Handoff)'}
+            </span>
+          </div>
+
+          <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
+            <span className="text-[var(--text-muted)]">
+              {breakdown.selectedAddonNames.join(' · ') || 'No add-ons selected'}
+            </span>
+          </div>
+        </div>
+        <p className="text-xs text-[var(--text-muted)]">
+          Estimates use the starting package and renewal rates, $300 for online booking and the one-time review option. Annual add-on fees appear in year two.
+        </p>
+        <div className="space-y-2.5 pt-1">
+          <button
+            type="button"
+            onClick={() => window.print()}
+            className="rr-btn-primary group inline-flex h-12 w-full items-center justify-center gap-2 px-5 text-sm font-semibold"
+          >
+            <span>Print or save estimate</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+          </button>
+          <p className="text-xs text-[var(--text-muted)]">
+            Choose Save as PDF in your print dialog to keep a copy.
+          </p>
+        </div>
+      </section>
+    </div>
   );
 }

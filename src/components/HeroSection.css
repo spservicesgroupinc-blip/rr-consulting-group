@@ -35,15 +35,24 @@
   padding: 3rem clamp(1.25rem, 6vw, 6rem) 1.25rem;
 }
 .rr-hero-copy { margin-block: auto; padding-bottom: 1.5rem; }
-.rr-hero-copy > * + * { margin-top: 1.5rem; }
-.rr-hero-copy h1 { font-size: clamp(2rem, 5.05vw, 5rem); line-height: 1.03; color: white; }
+.rr-hero-copy > * + * { margin-top: 1.125rem; }
+.rr-hero-copy h1 { font-size: clamp(2rem, 4.25vw, 4rem); line-height: 1.06; color: white; }
+@media (min-width: 768px) {
+  .rr-hero-images .rr-hero-portrait {
+    object-position: 51% 35%;
+    width: 72%;
+    left: 28%;
+    mask-image: linear-gradient(90deg, transparent, black 30%);
+  }
+}
 @media (max-width: 767px) {
-  .rr-hero-inner { min-height: calc(100svh - 121px); padding-block: 5rem .5rem; }
+  .rr-hero-images .rr-hero-portrait { object-position: 51% 56%; }
+  .rr-hero-inner { min-height: calc(100svh - 57px); padding-block: 5rem .5rem; }
   .rr-hero-copy { margin-bottom: 0; padding-bottom: .5rem; }
-  .rr-hero-copy > * + * { margin-top: 1rem; }
-  .rr-hero-copy h1 { font-size: clamp(1.65rem, 8.7vw, 3.6rem); }
-  .rr-hero-copy a { padding-inline: .8rem; font-size: .8125rem; }
-  .rr-hero-images::after { background: linear-gradient(0deg, #090909f5, #090909bf 52%, #0909090a 95%); }
+  .rr-hero-copy > * + * { margin-top: .75rem; }
+  .rr-hero-copy h1 { font-size: clamp(1.65rem, min(8vw, 5.8svh), 2.65rem); }
+  .rr-hero-copy a { height: 2.75rem; padding-inline: 1rem; font-size: .8125rem; }
+  .rr-hero-images::after { background: linear-gradient(0deg, #090909f5, #090909ad 43%, #09090905 80%); }
 }
 @media (prefers-reduced-motion: reduce) {
   .rr-hero-images div.is-current { transition: none; }

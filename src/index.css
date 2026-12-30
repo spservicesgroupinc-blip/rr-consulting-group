@@ -292,26 +292,6 @@
   will-change: transform, opacity;
 }
 
-/* Slow, Silky Side-to-Side Pendulum Glide for Capabilities Ribbon (38s calm cycle) */
-@keyframes rrGlideSideToSide {
-  0%, 100% {
-    transform: translate3d(0%, 0, 0);
-  }
-  50% {
-    transform: translate3d(-18%, 0, 0);
-  }
-}
-
-.rr-glide-ribbon {
-  animation: rrGlideSideToSide 38s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
-  will-change: transform;
-}
-
-.rr-glide-ribbon:hover,
-.rr-glide-ribbon:focus-within {
-  animation-play-state: paused;
-}
-
 /* Full-Screen Slow Scroll Fade-In & Directional Choreography */
 .rr-scroll-fade {
   opacity: 0;
@@ -381,12 +361,6 @@
 .rr-edge-fade-bottom {
   -webkit-mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
   mask-image: linear-gradient(to bottom, #000000 76%, transparent 100%);
-}
-
-/* Soft Left/Right Edge Fade for Horizontal Glide Ribbons */
-.rr-edge-fade-x {
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000000 6%, #000000 94%, transparent 100%);
 }
 
 /* Modal / Sheet Entrance & Backdrop */
@@ -585,22 +559,4 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
-}
-
-@media print {
-  body, html { background: white !important; }
-  #root *:not(:has(#estimate), #estimate, #estimate *) { display: none !important; }
-  #root :has(#estimate), #estimate {
-    display: block !important;
-    position: static !important;
-    opacity: 1 !important;
-    transform: none !important;
-    animation: none !important;
-    background: white !important;
-    padding: 0 !important;
-    overflow: visible !important;
-  }
-  #estimate::before { content: "RR Consulting Group Inc."; font-size: 20pt; }
-  #estimate, #estimate * { color: black !important; }
-  #estimate > div:has(button), #estimate svg { display: none !important; }
 }

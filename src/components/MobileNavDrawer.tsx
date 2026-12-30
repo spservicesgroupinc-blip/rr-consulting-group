@@ -61,8 +61,7 @@ export function MobileNavDrawer({
           <nav aria-label="Mobile sections" className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {[
               { href: '#businesses', label: 'Featured Work' },
-              { href: '#preview-lab', label: 'Brand Studio' },
-              { href: '#packages', label: 'Packages & Pricing' },
+              { href: '#packages', label: 'Website pricing' },
               { href: '#addons', label: 'Power-Up Add-Ons' },
             ].map((item) => (
               <a
