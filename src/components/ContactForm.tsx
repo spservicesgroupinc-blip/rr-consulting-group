@@ -51,6 +51,10 @@ export function ContactForm() {
         <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Let’s talk about your website.</h2>
         <p className="mt-3 text-sm leading-relaxed">Tell us about your business and what you’d like customers to do on your site.</p>
         <a className="mt-3 inline-block text-sm underline underline-offset-4" href={'mailto:' + inbox}>{inbox}</a>
+        <p className="mt-3 text-sm">
+          Prefer to talk it through first?{' '}
+          <a className="font-semibold underline underline-offset-4 hover:opacity-80" href="#book">Book a free consultation</a>.
+        </p>
       </div>
       <form onSubmit={submit} onInput={() => { requestId.current = ''; setStatus('idle'); }}>
         <fieldset disabled={sending} className="grid min-w-0 gap-4 text-sm font-semibold">

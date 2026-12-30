@@ -58,8 +58,11 @@ export function HeroSection() {
               Your business owns the finished site. No monthly subscription.
             </p>
             <div className="flex flex-wrap gap-3">
-              <a href="#contact" className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#bd1839] px-5 text-sm font-semibold text-white hover:bg-[#a1112e]">
-                Contact us <ArrowRight size={17} />
+              <a href="#book" className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#bd1839] px-5 text-sm font-semibold text-white hover:bg-[#a1112e]">
+                Book a free consultation <ArrowRight size={17} />
+              </a>
+              <a href="#contact" className="inline-flex h-12 items-center rounded-lg border border-white/35 px-5 text-sm font-semibold text-white hover:bg-white/10">
+                Contact us
               </a>
             </div>
           </div>
