@@ -1,81 +1,7 @@
-import { type MouseEvent, useEffect, useState } from 'react';
-import {
-  ArrowLeft,
-  ArrowRight,
-  ArrowUpRight,
-  Pause,
-  Play,
-} from 'lucide-react';
-import {
-  AGENCY_CAPABILITIES,
-  DEVELOPED_BUSINESSES,
-  DevelopedBusiness,
-} from '../data/rrData';
-import { useAnimatedNumber } from '../utils/useAnimatedNumber';
+import { ArrowRight } from 'lucide-react';
+import { AGENCY_CAPABILITIES, BRAND_ASSETS } from '../data/rrData';
 
-interface HeroSectionProps {
-  onOpenPreviewSheet: () => void;
-  onInspectBusiness: (business: DevelopedBusiness) => void;
-}
-
-const HERO_WORLDS = DEVELOPED_BUSINESSES.filter((b) => b.featuredInHero);
-const AUTO_ADVANCE_MS = 8500;
-
-export function HeroSection({
-  onOpenPreviewSheet,
-  onInspectBusiness,
-}: HeroSectionProps) {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [autoPlay, setAutoPlay] = useState(true);
-  const [stageHovered, setStageHovered] = useState(false);
-  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
-  const [metricsReady, setMetricsReady] = useState(false);
-
-  const activeBiz = HERO_WORLDS[activeIndex] ?? DEVELOPED_BUSINESSES[0];
-  const isPaused = !autoPlay || stageHovered;
-
-  // Slow, smooth count-up arrival on hero proof metrics
-  useEffect(() => {
-    const id = window.setTimeout(() => setMetricsReady(true), 360);
-    return () => window.clearTimeout(id);
-  }, []);
-
-  const industriesCount = useAnimatedNumber(metricsReady ? 6 : 0, 1400, true);
-  const ownershipPct = useAnimatedNumber(metricsReady ? 100 : 0, 1650, true);
-
-  // Slow, calm automatic side-to-side client crossfade (pauses cleanly on hover/manual pause)
-  useEffect(() => {
-    if (isPaused || HERO_WORLDS.length <= 1) return;
-    const timer = window.setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % HERO_WORLDS.length);
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearInterval(timer);
-  }, [isPaused]);
-
-  const handleSelectWorld = (nextIdx: number) => {
-    if (nextIdx === activeIndex) return;
-    setActiveIndex(nextIdx);
-  };
-
-  const handleStep = (delta: -1 | 1) => {
-    setActiveIndex((prev) => (prev + delta + HERO_WORLDS.length) % HERO_WORLDS.length);
-  };
-
-  const handleStageMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    const xNorm = (e.clientX - rect.left) / rect.width - 0.5;
-    const yNorm = (e.clientY - rect.top) / rect.height - 0.5;
-    setTilt({
-      rx: Number((-yNorm * 3.5).toFixed(2)),
-      ry: Number((xNorm * 4.5).toFixed(2)),
-    });
-  };
-
-  const handleStageMouseLeave = () => {
-    setTilt({ rx: 0, ry: 0 });
-  };
-
-  // Duplicate capabilities once for seamless continuous side-to-side glide
+export function HeroSection() {
   const ribbonItems = [...AGENCY_CAPABILITIES, ...AGENCY_CAPABILITIES];
 
   return (
@@ -131,9 +57,8 @@ export function HeroSection({
                 className="rr-reveal max-w-lg text-[16px] sm:text-[17px] leading-[1.6] text-[var(--text-body)]"
                 style={{ animationDelay: '520ms' }}
               >
-                From flagship hair salons and wellness studios to hospitality, retail
-                boutiques, clinics, and equipment leaders—RR Consulting Group designs
-                custom websites you preview live before spending a dollar.
+                We design websites, build booking tools, and help local businesses
+                show customers what they offer and how to reach them.
               </p>
             </div>
 
@@ -142,237 +67,34 @@ export function HeroSection({
               className="rr-reveal flex flex-col gap-3 sm:flex-row sm:items-center"
               style={{ animationDelay: '660ms' }}
             >
-              <button
-                type="button"
-                onClick={onOpenPreviewSheet}
+              <a href="#packages"
                 className="rr-btn-primary group inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] focus-visible:ring-offset-2 focus-visible:ring-offset-[var(--bg-canvas)]"
               >
-                <span>Get Free Live Preview</span>
+                <span>Explore packages</span>
                 <ArrowRight
                   className="h-4 w-4 transition-transform duration-500 group-hover:translate-x-1"
                   strokeWidth={2}
                 />
-              </button>
+              </a>
 
               <a
-                href="#businesses"
+                href="#preview-lab"
                 className="rr-btn-secondary inline-flex h-12 items-center justify-center gap-2 px-6 text-sm font-semibold whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
               >
-                <span>View Built Sites</span>
+                <span>Try brand styles</span>
               </a>
             </div>
 
-            {/* Open Unboxed Metrics Row with Slow Count-Up */}
-            <div
-              className="rr-reveal border-t border-[var(--border-hairline)] pt-5"
-              style={{ animationDelay: '780ms' }}
-            >
-              <div className="grid grid-cols-3 gap-4">
-                <div>
-                  <p className="font-mono-num text-xl font-bold text-[var(--text-heading)]">
-                    $0
-                  </p>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                    Monthly retainer fee
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono-num text-xl font-bold text-[var(--text-heading)]">
-                    {industriesCount}+
-                  </p>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                    Industries developed
-                  </p>
-                </div>
-                <div>
-                  <p className="font-mono-num text-xl font-bold text-[var(--text-heading)]">
-                    {ownershipPct}%
-                  </p>
-                  <p className="mt-0.5 text-xs text-[var(--text-muted)]">
-                    Client-owned assets
-                  </p>
-                </div>
-              </div>
-            </div>
           </div>
-
-          {/* Right Unboxed Full-Bleed Zero-Flash Crossfading Landing Page Stage */}
-          <div
-            data-testid="hero-world-stage"
-            data-active-world={activeBiz.id}
-            data-autoplay={autoPlay ? 'true' : 'false'}
-            onMouseEnter={() => setStageHovered(true)}
-            onMouseLeave={() => {
-              setStageHovered(false);
-              handleStageMouseLeave();
-            }}
-            className="rr-reveal lg:col-span-7 space-y-4"
-            style={{ animationDelay: '260ms' }}
-          >
-            {/* All 4 Hero Landing Pages Stay Mounted & Crossfade Smoothly Over 1400ms (Zero Flash!) */}
-            <button
-              type="button"
-              onClick={() => onInspectBusiness(activeBiz)}
-              onMouseMove={handleStageMouseMove}
-              onMouseLeave={handleStageMouseLeave}
-              aria-label={`Inspect full ${activeBiz.name} landing page`}
-              className="group relative block w-full text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)]"
-              style={{ perspective: '1400px' }}
-            >
-              <div
-                className="rr-edge-fade-bottom relative aspect-[16/9] w-full overflow-hidden rounded-t-[10px] transition-transform duration-700 will-change-transform"
-                style={{
-                  transform: `rotateX(${tilt.rx}deg) rotateY(${tilt.ry}deg)`,
-                  transitionTimingFunction: 'var(--ease-spring)',
-                }}
-              >
-                {HERO_WORLDS.map((world, idx) => {
-                  const isActive = idx === activeIndex;
-                  const offsetX = isActive ? '0%' : idx < activeIndex ? '-3.5%' : '3.5%';
-                  return (
-                    <div
-                      key={world.id}
-                      aria-hidden={!isActive}
-                      className="rr-crossfade-layer absolute inset-0"
-                      style={{
-                        backgroundColor: world.imageCanvasBg,
-                        opacity: isActive ? 1 : 0,
-                        transform: `translate3d(${offsetX}, 0, 0) scale(${isActive ? 1 : 1.018})`,
-                        zIndex: isActive ? 2 : 1,
-                        pointerEvents: isActive ? 'auto' : 'none',
-                      }}
-                    >
-                      <img
-                        src={world.imageUrl}
-                        alt={world.imageAlt}
-                        className={`h-full w-full object-top transition-transform duration-1000 group-hover:scale-[1.02] ${
-                          world.imageFit === 'contain' ? 'object-contain' : 'object-cover'
-                        }`}
-                        style={{
-                          transform: world.imageScale
-                            ? `scale(${world.imageScale})`
-                            : undefined,
-                          transitionTimingFunction: 'var(--ease-spring)',
-                        }}
-                      />
-                    </div>
-                  );
-                })}
-              </div>
-            </button>
-
-            {/* Open Caption Line + Directional Controls + Auto-Progress Tabs */}
-            <div className="flex flex-col gap-4 pt-1">
-              <div
-                key={`caption-${activeBiz.id}`}
-                className="rr-stage-morph flex items-start justify-between gap-4"
-              >
-                <div className="min-w-0 space-y-0.5">
-                  <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
-                    <span className="text-base font-bold text-[var(--text-heading)]">
-                      {activeBiz.name}
-                    </span>
-                    <span className="text-xs text-[var(--text-muted)]">
-                      {activeBiz.category} · {activeBiz.town}
-                    </span>
-                  </div>
-                  <p className="font-mono-num text-xs font-semibold text-[var(--status-success)]">
-                    {activeBiz.headlineOutcome}
-                  </p>
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => onInspectBusiness(activeBiz)}
-                  className="group inline-flex h-11 shrink-0 items-center gap-1 text-xs font-semibold text-[var(--text-heading)] hover:text-[var(--brand-primary)] transition-colors whitespace-nowrap"
-                >
-                  <span>Full Case Study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </button>
-              </div>
-
-              {/* Borderless Auto-Progress Underline Tabs + Subtle Playback Controls */}
-              <div className="flex items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-3">
-                <div
-                  role="tablist"
-                  aria-label="Featured client landing pages"
-                  className="flex items-center gap-6 overflow-x-auto scrollbar-none"
-                >
-                  {HERO_WORLDS.map((world, idx) => {
-                    const selected = idx === activeIndex;
-                    return (
-                      <button
-                        key={world.id}
-                        type="button"
-                        role="tab"
-                        aria-selected={selected}
-                        onClick={() => handleSelectWorld(idx)}
-                        className={`relative h-11 shrink-0 pb-1 text-xs font-semibold whitespace-nowrap transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] ${
-                          selected
-                            ? 'text-[var(--text-heading)]'
-                            : 'text-[var(--text-muted)] hover:text-[var(--text-heading)]'
-                        }`}
-                      >
-                        <span
-                          className="mr-1.5 font-mono-num text-[11px]"
-                          style={{
-                            color: selected ? 'var(--brand-primary)' : 'var(--text-muted)',
-                          }}
-                        >
-                          0{idx + 1}
-                        </span>
-                        {world.shortLabel}
-                        {/* Subtle base track */}
-                        <span
-                          aria-hidden="true"
-                          className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--border-hairline)]"
-                          style={{ opacity: selected ? 1 : 0 }}
-                        />
-                        {/* Animated progress sweep filling while active */}
-                        {selected && (
-                          <span
-                            key={`prog-${activeIndex}-${autoPlay}`}
-                            aria-hidden="true"
-                            data-paused={isPaused ? 'true' : 'false'}
-                            className="rr-auto-progress absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--brand-primary)]"
-                          />
-                        )}
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {/* Compact Slide Controls */}
-                <div className="hidden sm:flex items-center gap-1 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => setAutoPlay((v) => !v)}
-                    aria-label={autoPlay ? 'Pause automatic hero slideshow' : 'Play automatic hero slideshow'}
-                    aria-pressed={autoPlay}
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-subtle)] active:scale-[0.95] transition-all"
-                  >
-                    {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStep(-1)}
-                    aria-label="Previous featured client site"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-subtle)] active:scale-[0.95] transition-all"
-                  >
-                    <ArrowLeft className="h-3.5 w-3.5" />
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleStep(1)}
-                    aria-label="Next featured client site"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-[10px] text-[var(--text-muted)] hover:text-[var(--text-heading)] hover:bg-[var(--bg-subtle)] active:scale-[0.95] transition-all"
-                  >
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          </div>
+          <figure id="businesses" className="lg:col-span-7 scroll-mt-24">
+            <a href={BRAND_ASSETS.rfeScreenshot} aria-label="View full RFE Foam Equipment screenshot">
+              <img className="w-full rounded-xl border border-[var(--border-hairline)]" src={BRAND_ASSETS.rfeScreenshot} alt="RFE Foam Equipment website showing equipment, training and shop support" />
+            </a>
+            <figcaption className="mt-4 flex flex-wrap items-center justify-between gap-2">
+              <strong className="text-[var(--text-heading)]">RFE Foam Equipment</strong>
+              <a className="text-sm underline underline-offset-4" href={BRAND_ASSETS.rfeScreenshot}>View full screenshot</a>
+            </figcaption>
+          </figure>
         </div>
       </div>
 

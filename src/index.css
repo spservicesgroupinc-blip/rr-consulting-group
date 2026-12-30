@@ -586,3 +586,21 @@
     scroll-behavior: auto !important;
   }
 }
+
+@media print {
+  body, html { background: white !important; }
+  #root *:not(:has(#estimate), #estimate, #estimate *) { display: none !important; }
+  #root :has(#estimate), #estimate {
+    display: block !important;
+    position: static !important;
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  #estimate::before { content: "RR Consulting Group Inc."; font-size: 20pt; }
+  #estimate, #estimate * { color: black !important; }
+  #estimate > div:has(button), #estimate svg { display: none !important; }
+}

@@ -3,19 +3,16 @@ import {
   ArrowLeft,
   ArrowRight,
   Check,
-  Download,
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
 import {
-  BRAND_ASSETS,
   CARE_PASS_INFO,
   PackageId,
   POWER_UP_ADDONS,
   SERVICE_PACKAGES,
 } from '../data/rrData';
 import { calculateInvestment, formatCurrency } from '../utils/rrLogic';
-import { useAnimatedNumber } from '../utils/useAnimatedNumber';
 import { useRevealOnScroll } from '../utils/useRevealOnScroll';
 
 interface PricingAndAddonsSectionProps {
@@ -23,7 +20,6 @@ interface PricingAndAddonsSectionProps {
   selectedAddonIds: string[];
   onSelectPackage: (id: PackageId) => void;
   onToggleAddon: (id: string) => void;
-  onOpenPreviewSheet: (packageId?: PackageId) => void;
 }
 
 export function PricingAndAddonsSection({
@@ -31,7 +27,6 @@ export function PricingAndAddonsSection({
   selectedAddonIds,
   onSelectPackage,
   onToggleAddon,
-  onOpenPreviewSheet,
 }: PricingAndAddonsSectionProps) {
   const [includeCarePass, setIncludeCarePass] = useState(true);
   const [activePackageSlide, setActivePackageSlide] = useState(1);
@@ -44,12 +39,6 @@ export function PricingAndAddonsSection({
     () => calculateInvestment(selectedPackageId, selectedAddonIds, includeCarePass),
     [selectedPackageId, selectedAddonIds, includeCarePass]
   );
-
-  // Smoothly roll investment receipt figures whenever package, add-ons, or care pass changes
-  const animatedBase = useAnimatedNumber(breakdown.packageBase, 1050, addonsVisible);
-  const animatedAddons = useAnimatedNumber(breakdown.addonsSetupTotal, 1050, addonsVisible);
-  const animatedYearOne = useAnimatedNumber(breakdown.yearOneTotal, 1200, addonsVisible);
-  const animatedYearTwo = useAnimatedNumber(breakdown.yearTwoOptionalTotal, 1050, addonsVisible);
 
   const scrollPackages = (direction: -1 | 1) => {
     const el = packagesTrackRef.current;
@@ -89,11 +78,10 @@ export function PricingAndAddonsSection({
                 </p>
               </div>
               <h2 className="font-display text-3xl font-bold tracking-[-0.03em] text-[var(--text-heading)] sm:text-[42px] sm:leading-[1.08]">
-                Agency-grade craft. Zero forever retainers.
+                Packages and pricing
               </h2>
               <p className="text-[16px] leading-[1.6] text-[var(--text-body)]">
-                Pay once or split into three simple payments—never trapped in $500/month
-                agency subscriptions. Select any tier below to calculate your exact scope.
+                Choose a package, then add services to estimate your costs.
               </p>
             </div>
 
@@ -101,15 +89,6 @@ export function PricingAndAddonsSection({
               className="rr-stagger-right flex items-center gap-2.5 self-start lg:self-end"
               style={{ '--stagger-delay': '120ms' } as CSSProperties}
             >
-              <a
-                href={BRAND_ASSETS.rateSheetPdfPath}
-                download="RR-Consulting-Group-Rate-Sheet.pdf"
-                className="rr-btn-secondary inline-flex h-11 items-center gap-2 px-4 text-xs sm:text-sm font-semibold whitespace-nowrap"
-              >
-                <Download className="h-4 w-4 text-[var(--gold-text)]" />
-                <span>Download Rate Sheet PDF</span>
-              </a>
-
               <div className="hidden md:flex lg:hidden items-center gap-2">
                 <button
                   type="button"
@@ -288,12 +267,12 @@ export function PricingAndAddonsSection({
                   : 'border-[var(--border-strong)] text-[var(--text-muted)]'
               }`}
             >
-              {includeCarePass ? 'Included in Year 2 Est.' : 'Self-Host Year 2 ($0)'}
+              {includeCarePass ? 'Included in Year 2 Est.' : 'Care Pass excluded'}
             </button>
           </div>
         </div>
 
-        {/* Part 2: Optional Power-Up Add-Ons + Open Live Investment Receipt (Dedicated Scroll Reveal) */}
+        {/* Part 2: Optional Power-Up Add-Ons + Open Project estimate (Dedicated Scroll Reveal) */}
         <div
           id="addons"
           ref={addonsRef}
@@ -313,8 +292,7 @@ export function PricingAndAddonsSection({
                 Automate bookings, reviews & after-hours leads.
               </h3>
               <p className="text-sm text-[var(--text-body)]">
-                Toggle any add-on to preview its exact impact on your transparent built-to-own
-                estimate.
+                Select services to include in your estimate.
               </p>
             </div>
 
@@ -346,11 +324,6 @@ export function PricingAndAddonsSection({
                       <p className="text-sm leading-relaxed text-[var(--text-body)]">
                         {addon.description}
                       </p>
-                      {active && (
-                        <p className="rr-stage-morph pt-1 text-xs text-[var(--status-success)]">
-                          Live behavior: {addon.sampleResponse}
-                        </p>
-                      )}
                     </div>
 
                     <button
@@ -380,13 +353,13 @@ export function PricingAndAddonsSection({
 
           {/* Right 5 Columns: Sticky Investment Receipt Sliding In From Right */}
           <div
-            className="rr-stagger-right lg:col-span-5 lg:sticky lg:top-24 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10 space-y-5"
+            id="estimate" className="scroll-mt-24 rr-stagger-right lg:col-span-5 lg:sticky lg:top-24 lg:border-l lg:border-[var(--border-hairline)] lg:pl-10 space-y-5"
             style={{ '--stagger-delay': '180ms' } as CSSProperties}
           >
             <div className="flex items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--gold-text)]">
-                  Live Investment Receipt
+                  Project estimate
                 </p>
                 <h4 className="mt-0.5 font-display text-2xl font-bold text-[var(--text-heading)]">
                   {breakdown.packageName}
@@ -401,7 +374,7 @@ export function PricingAndAddonsSection({
                   Base Package ({breakdown.packageName})
                 </span>
                 <span className="font-mono-num font-semibold text-[var(--text-heading)]">
-                  {formatCurrency(animatedBase)}
+                  {formatCurrency(breakdown.packageBase)}
                 </span>
               </div>
 
@@ -410,7 +383,7 @@ export function PricingAndAddonsSection({
                   Selected Power-Ups ({breakdown.selectedAddonNames.length})
                 </span>
                 <span className="font-mono-num font-semibold text-[var(--text-heading)]">
-                  {formatCurrency(animatedAddons)}
+                  {formatCurrency(breakdown.addonsSetupTotal)}
                 </span>
               </div>
 
@@ -422,12 +395,12 @@ export function PricingAndAddonsSection({
                   data-testid="estimator-year-one-total"
                   className="font-mono-num text-2xl font-bold text-[var(--text-heading)]"
                 >
-                  {formatCurrency(animatedYearOne)}
+                  {formatCurrency(breakdown.yearOneTotal)}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
-                <span className="text-[var(--text-muted)]">Payment Options</span>
+                <span className="text-[var(--text-muted)]">Payment terms</span>
                 <span className="font-medium text-[var(--text-body)] text-right">
                   {breakdown.splitPaymentLabel}
                 </span>
@@ -435,36 +408,35 @@ export function PricingAndAddonsSection({
 
               <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
                 <span className="text-[var(--text-muted)]">
-                  Optional Year 2 Renewal
+                  Estimated year 2 renewal
                 </span>
                 <span className="font-mono-num font-semibold text-[var(--text-heading)]">
                   {breakdown.yearTwoOptionalTotal > 0
-                    ? `${formatCurrency(animatedYearTwo)}/yr`
+                    ? `${formatCurrency(breakdown.yearTwoOptionalTotal)}/yr`
                     : '$0 (Clean Self-Host Handoff)'}
                 </span>
               </div>
 
               <div className="flex items-center justify-between gap-3 py-2.5 text-xs">
                 <span className="text-[var(--text-muted)]">
-                  Due Today for Live Preview
-                </span>
-                <span className="font-mono-num font-bold text-[var(--status-success)]">
-                  $0.00
+                  {breakdown.selectedAddonNames.join(' · ') || 'No add-ons selected'}
                 </span>
               </div>
             </div>
-
+            <p className="text-xs text-[var(--text-muted)]">
+              Estimates use the starting package and renewal rates, $300 for online booking and the one-time review option. Annual add-on fees appear in year two.
+            </p>
             <div className="space-y-2.5 pt-1">
               <button
                 type="button"
-                onClick={() => onOpenPreviewSheet(selectedPackageId)}
+                onClick={() => window.print()}
                 className="rr-btn-primary group inline-flex h-12 w-full items-center justify-center gap-2 px-5 text-sm font-semibold"
               >
-                <span>Request Free Preview with This Scope</span>
+                <span>Print or save estimate</span>
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </button>
               <p className="text-xs text-[var(--text-muted)]">
-                No payment required today. Inspect your custom preview on your own phone first.
+                Choose Save as PDF in your print dialog to keep a copy.
               </p>
             </div>
           </div>

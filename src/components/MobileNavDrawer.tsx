@@ -1,33 +1,24 @@
 import { useEffect } from 'react';
 import {
-  Bookmark,
-  Download,
   Moon,
   Sun,
   X,
 } from 'lucide-react';
-import { BRAND_ASSETS, DEVELOPED_BUSINESSES, DevelopedBusiness } from '../data/rrData';
 import { BrandLogo } from './BrandLogo';
 
 interface MobileNavDrawerProps {
   open: boolean;
   isDark: boolean;
-  savedIds: string[];
   onClose: () => void;
   onToggleTheme: () => void;
-  onOpenPreviewSheet: () => void;
-  onInspectBusiness: (business: DevelopedBusiness) => void;
   onOpenLegal: (doc: 'terms' | 'privacy' | 'support') => void;
 }
 
 export function MobileNavDrawer({
   open,
   isDark,
-  savedIds,
   onClose,
   onToggleTheme,
-  onOpenPreviewSheet,
-  onInspectBusiness,
   onOpenLegal,
 }: MobileNavDrawerProps) {
   useEffect(() => {
@@ -40,10 +31,6 @@ export function MobileNavDrawer({
   }, [open, onClose]);
 
   if (!open) return null;
-
-  const savedBusinesses = DEVELOPED_BUSINESSES.filter((b) =>
-    savedIds.includes(b.id)
-  );
 
   return (
     <div
@@ -73,8 +60,8 @@ export function MobileNavDrawer({
         <div className="flex-1 overflow-y-auto px-5 py-6 space-y-6">
           <nav aria-label="Mobile sections" className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
             {[
-              { href: '#businesses', label: 'Developed Businesses' },
-              { href: '#preview-lab', label: 'Live Preview Lab' },
+              { href: '#businesses', label: 'Featured Work' },
+              { href: '#preview-lab', label: 'Brand Studio' },
               { href: '#packages', label: 'Packages & Pricing' },
               { href: '#addons', label: 'Power-Up Add-Ons' },
             ].map((item) => (
@@ -89,45 +76,7 @@ export function MobileNavDrawer({
             ))}
           </nav>
 
-          {/* Saved Inspiration Section */}
-          <div>
-            <div className="flex items-center justify-between text-xs font-semibold text-[var(--text-muted)] mb-2">
-              <span className="inline-flex items-center gap-1.5">
-                <Bookmark className="h-3.5 w-3.5" />
-                Saved Case Studies
-              </span>
-              <span className="font-mono-num">{savedBusinesses.length}</span>
-            </div>
-
-            {savedBusinesses.length === 0 ? (
-              <p className="text-xs text-[var(--text-muted)]">
-                Bookmark any developed business card to save it here for quick reference.
-              </p>
-            ) : (
-              <div className="divide-y divide-[var(--border-hairline)] border-t border-b border-[var(--border-hairline)]">
-                {savedBusinesses.map((biz) => (
-                  <button
-                    key={biz.id}
-                    type="button"
-                    onClick={() => {
-                      onClose();
-                      onInspectBusiness(biz);
-                    }}
-                    className="flex min-h-[48px] w-full items-center justify-between gap-2 py-2.5 text-left text-sm"
-                  >
-                    <span className="font-semibold text-[var(--text-heading)] truncate">
-                      {biz.name}
-                    </span>
-                    <span className="font-mono-num text-xs text-[var(--status-success)] shrink-0">
-                      {biz.metricValue}
-                    </span>
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
-
-          {/* Theme + Printable PDF + Legal Links */}
+          {/* Theme + Legal Links */}
           <div className="space-y-2.5">
             <button
               type="button"
@@ -140,15 +89,6 @@ export function MobileNavDrawer({
                 {isDark ? 'Dark Mode' : 'Light Mode'}
               </span>
             </button>
-
-            <a
-              href={BRAND_ASSETS.rateSheetPdfPath}
-              download="RR-Consulting-Group-Rate-Sheet.pdf"
-              className="rr-btn-secondary flex h-11 w-full items-center justify-between px-4 text-sm font-semibold"
-            >
-              <span>Download Rate Sheet (PDF)</span>
-              <Download className="h-4 w-4 text-[var(--text-muted)]" />
-            </a>
           </div>
 
           <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--text-muted)] pt-2">
@@ -191,11 +131,11 @@ export function MobileNavDrawer({
             type="button"
             onClick={() => {
               onClose();
-              onOpenPreviewSheet();
+              window.location.hash = 'estimate';
             }}
             className="rr-btn-primary inline-flex h-12 w-full items-center justify-center px-5 text-sm font-semibold"
           >
-            Request Free Live Preview
+            View estimate
           </button>
         </div>
       </div>

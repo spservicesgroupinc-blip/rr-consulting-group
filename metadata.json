@@ -1,8 +1,5 @@
 {
-  "name": "Remix RR Consulting Group Inc.",
-  "description": "Marketing and business development showcase for RR Consulting Group Inc. Explore local businesses developed by RR, test live mobile previews, and review transparent no-retainer packages.",
-  "requestFramePermissions": [],
-  "majorCapabilities": [
-    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
-  ]
+  "name": "RR Consulting Group Inc.",
+  "description": "Marketing, web design and business development services.",
+  "requestFramePermissions": []
 }
