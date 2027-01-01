@@ -3,6 +3,7 @@ import { Menu, Moon, Sun, X } from 'lucide-react';
 import { BrandLogo } from './components/BrandLogo';
 import { HeroSection } from './components/HeroSection';
 import { ServicesSection } from './components/ServicesSection';
+import { WorkSection } from './components/WorkSection';
 import { BookingSection } from './components/BookingSection';
 import { ContactForm } from './components/ContactForm';
 import { LegalSheet } from './components/LegalSheet';
@@ -51,6 +52,7 @@ export default function App() {
       <main>
         <HeroSection />
         <ServicesSection />
+        <WorkSection />
         <BookingSection />
         <ContactForm />
       </main>

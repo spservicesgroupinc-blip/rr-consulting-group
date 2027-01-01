@@ -12,9 +12,10 @@ interface NavDrawerProps {
 
 const LINKS = [
   { index: '01', label: 'What we build', href: '#services' },
-  { index: '02', label: 'Book a free consultation', href: '#book' },
-  { index: '03', label: 'Let’s talk', href: '#contact' },
-  { index: '04', label: 'Free AI audit', href: '#contact', topic: 'Free AI audit' },
+  { index: '02', label: 'Our work', href: '#work' },
+  { index: '03', label: 'Book a free consultation', href: '#book' },
+  { index: '04', label: 'Let’s talk', href: '#contact' },
+  { index: '05', label: 'Free AI audit', href: '#contact', topic: 'Free AI audit' },
 ];
 
 const INBOX = 'spservicesgroupinc@gmail.com';

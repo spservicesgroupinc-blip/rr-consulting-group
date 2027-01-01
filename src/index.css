@@ -41,6 +41,9 @@
   --gold-tint: rgba(184, 134, 34, 0.09);
   --gold-text: #8b6211;
 
+  /* Client brand marks — logo pads in the work lattice (theme-independent brand colors) */
+  --logo-plinth-wh: #342419;
+
   /* Layer 3 — Semantic Status Protection */
   --status-success: #15803d;
   --status-success-bg: #dcfce7;
