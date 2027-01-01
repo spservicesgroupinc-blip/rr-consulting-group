@@ -3,13 +3,16 @@ import { ArrowRight, Check, Globe, Smartphone, Workflow, type LucideIcon } from 
 export const TOPIC_EVENT = 'rr-topic';
 
 /** Remember which service the visitor is asking about; ContactForm picks it up. */
-function rememberTopic(topic?: string) {
-  if (!topic) return;
+export function requestTopic(topic: string) {
   try {
     sessionStorage.setItem(TOPIC_EVENT, topic);
   } catch { /* Storage disabled — form default applies */ }
   // Same-document case: the form is already mounted when the anchor scrolls.
   window.dispatchEvent(new CustomEvent(TOPIC_EVENT, { detail: topic }));
+}
+
+function rememberTopic(topic?: string) {
+  if (topic) requestTopic(topic);
 }
 
 interface Service {
