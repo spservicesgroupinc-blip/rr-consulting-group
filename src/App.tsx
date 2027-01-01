@@ -41,8 +41,8 @@ export default function App() {
               className="grid size-11 place-items-center focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)]"
             >
               <span aria-hidden="true" className="relative block size-5">
-                <Menu size={20} strokeWidth={1.75} className={`absolute inset-0 transition-[transform,opacity] duration-300 [transition-timing-function:var(--ease-spring)] motion-reduce:transition-none ${menuOpen ? '-rotate-45 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'}`} />
-                <X size={20} strokeWidth={1.75} className={`absolute inset-0 transition-[transform,opacity] duration-300 [transition-timing-function:var(--ease-spring)] motion-reduce:transition-none ${menuOpen ? 'rotate-0 scale-100 opacity-100' : 'rotate-45 scale-0 opacity-0'}`} />
+                <Menu size={20} strokeWidth={1.75} className={`absolute inset-0 transition-[transform,opacity] duration-[400ms] [transition-timing-function:var(--ease-snappy)] motion-reduce:transition-none ${menuOpen ? '-rotate-45 scale-0 opacity-0' : 'rotate-0 scale-100 opacity-100'}`} />
+                <X size={20} strokeWidth={1.75} className={`absolute inset-0 transition-[transform,opacity] duration-[400ms] [transition-timing-function:var(--ease-snappy)] motion-reduce:transition-none ${menuOpen ? 'rotate-0 scale-100 opacity-100' : 'rotate-45 scale-0 opacity-0'}`} />
               </span>
             </button>
           </div>

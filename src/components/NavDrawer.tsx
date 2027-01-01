@@ -19,7 +19,7 @@ const LINKS = [
 
 const INBOX = 'spservicesgroupinc@gmail.com';
 
-const SPRING = '[transition-timing-function:var(--ease-spring)] motion-reduce:transition-none';
+const SMOOTH = '[transition-timing-function:var(--ease-snappy)] motion-reduce:transition-none';
 
 export function NavDrawer({ open, onClose, isDark, onToggleTheme }: NavDrawerProps) {
   const panelRef = useRef<HTMLElement | null>(null);
@@ -74,7 +74,7 @@ export function NavDrawer({ open, onClose, isDark, onToggleTheme }: NavDrawerPro
       <div
         aria-hidden="true"
         onClick={onClose}
-        className={`absolute inset-0 bg-[var(--bg-canvas)]/70 backdrop-blur-[2px] transition-opacity duration-300 [transition-timing-function:var(--ease-exit)] motion-reduce:transition-none ${open ? 'opacity-100' : 'opacity-0'}`}
+        className={`absolute inset-0 bg-[var(--bg-canvas)]/70 backdrop-blur-[2px] transition-opacity duration-[480ms] [transition-timing-function:var(--ease-exit)] motion-reduce:transition-none ${open ? 'opacity-100' : 'opacity-0'}`}
       />
       <aside
         ref={panelRef}
@@ -82,7 +82,7 @@ export function NavDrawer({ open, onClose, isDark, onToggleTheme }: NavDrawerPro
         role="dialog"
         aria-modal="true"
         aria-label="Site menu"
-        className={`absolute inset-y-0 right-0 flex w-[min(88vw,25rem)] flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-soft)] transition-transform duration-[460ms] ${SPRING} ${open ? 'translate-x-0' : 'translate-x-full'}`}
+        className={`absolute inset-y-0 right-0 flex w-[min(88vw,25rem)] flex-col border-l border-[var(--border-hairline)] bg-[var(--bg-surface)] shadow-[var(--shadow-soft)] transition-transform duration-[720ms] ${SMOOTH} ${open ? 'translate-x-0' : 'translate-x-full'}`}
       >
         <div className="flex items-center justify-between gap-4 border-b border-[var(--border-hairline)] px-5 py-4">
           <BrandLogo size="sm" />
@@ -101,10 +101,10 @@ export function NavDrawer({ open, onClose, isDark, onToggleTheme }: NavDrawerPro
             {LINKS.map((link, i) => (
               <li
                 key={link.index}
-                className={`border-b border-[var(--border-hairline)] transition-[transform,opacity] duration-500 ${SPRING} ${
+                className={`border-b border-[var(--border-hairline)] transition-[transform,opacity] duration-[650ms] ${SMOOTH} ${
                   open ? 'translate-y-0 opacity-100' : 'translate-y-5 opacity-0'
                 }`}
-                style={{ transitionDelay: open ? `${140 + i * 70}ms` : '0ms' }}
+                style={{ transitionDelay: open ? `${180 + i * 110}ms` : '0ms' }}
               >
                 <a
                   href={link.href}
