@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Moon, Sun } from 'lucide-react';
 import { BrandLogo } from './components/BrandLogo';
 import { HeroSection } from './components/HeroSection';
+import { ServicesSection } from './components/ServicesSection';
 import { BookingSection } from './components/BookingSection';
 import { ContactForm } from './components/ContactForm';
 import { LegalSheet } from './components/LegalSheet';
@@ -21,7 +22,7 @@ export default function App() {
           <a href="#top" aria-label="R² Development Group home"><BrandLogo size="sm" /></a>
           <div className="flex items-center gap-2">
             <a href="#book"
-              className="inline-flex h-10 items-center rounded-lg bg-[var(--brand-primary)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] sm:h-9 sm:px-3.5">
+              className="hidden h-10 items-center rounded-lg bg-[var(--brand-primary)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] sm:inline-flex sm:h-9 sm:px-3.5">
               Book a consultation
             </a>
             <button onClick={() => setIsDark(!isDark)} className="grid size-11 place-items-center"
@@ -33,6 +34,7 @@ export default function App() {
       </header>
       <main>
         <HeroSection />
+        <ServicesSection />
         <BookingSection />
         <ContactForm />
       </main>

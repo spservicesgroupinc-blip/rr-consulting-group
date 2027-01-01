@@ -1,14 +1,34 @@
-import { useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ArrowRight } from 'lucide-react';
 
 const endpoint = import.meta.env.VITE_GOOGLE_SCRIPT_URL?.trim();
 const configured = /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(endpoint || '');
 const inbox = 'spservicesgroupinc@gmail.com';
+const TOPIC_EVENT = 'rr-topic';
+
+const TOPICS = ['New website', 'Custom mobile app', 'AI automation or workflow', 'Free AI audit', 'Something else'] as const;
 
 export function ContactForm() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'saved' | 'error'>('idle');
   const requestId = useRef('');
   const sending = status === 'sending';
+  const [topic, setTopic] = useState<string>(() => {
+    try {
+      const remembered = sessionStorage.getItem(TOPIC_EVENT);
+      if (remembered && (TOPICS as readonly string[]).includes(remembered)) return remembered;
+    } catch { /* Storage disabled */ }
+    return TOPICS[0];
+  });
+
+  // ServicesSection fires this when a visitor follows a service CTA in the same document.
+  useEffect(() => {
+    const apply = (event: Event) => {
+      const value = (event as CustomEvent<string>).detail;
+      if ((TOPICS as readonly string[]).includes(value)) setTopic(value);
+    };
+    window.addEventListener(TOPIC_EVENT, apply);
+    return () => window.removeEventListener(TOPIC_EVENT, apply);
+  }, []);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -19,6 +39,9 @@ export function ContactForm() {
       setStatus('error');
       return;
     }
+    // Fold the topic into the message so the existing Apps Script backend
+    // (name/email/business/message columns) stays untouched.
+    const message = `Topic: ${topic}\n\n${String(fields.message)}`.slice(0, 3000);
     setStatus('sending');
     const controller = new AbortController();
     const timeout = setTimeout(() => controller.abort(), 30000);
@@ -27,7 +50,7 @@ export function ContactForm() {
       const response = await fetch(endpoint, {
         method: 'POST', redirect: 'follow', credentials: 'omit',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ ...fields, requestId: requestId.current }),
+        body: JSON.stringify({ ...fields, message, requestId: requestId.current }),
         signal: controller.signal,
       });
       const result = await response.json();
@@ -48,8 +71,8 @@ export function ContactForm() {
   return (
     <section id="contact" className="mx-auto grid max-w-5xl scroll-mt-16 gap-6 px-5 py-10 sm:py-16 md:grid-cols-[2fr_3fr] md:gap-14">
       <div>
-        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Let’s talk about your website.</h2>
-        <p className="mt-3 text-sm leading-relaxed">Tell us about your business and what you’d like customers to do on your site.</p>
+        <h2 className="font-display text-3xl font-bold tracking-tight sm:text-4xl">Let’s talk about your business.</h2>
+        <p className="mt-3 text-sm leading-relaxed">Tell us what you need — a website, a mobile app, or automation — and we’ll come back with a straight answer.</p>
         <a className="mt-3 inline-block text-sm underline underline-offset-4" href={'mailto:' + inbox}>{inbox}</a>
         <p className="mt-3 text-sm">
           Prefer to talk it through first?{' '}
@@ -65,6 +88,19 @@ export function ContactForm() {
           <label>Business name <span className="font-normal">(optional)</span>
             <input name="business" autoComplete="organization" maxLength={150} className={field} />
           </label>
+          <label>What’s this about?
+            <select
+              name="topic"
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+              autoComplete="off"
+              className={field}
+            >
+              {TOPICS.map((choice) => (
+                <option key={choice} value={choice}>{choice}</option>
+              ))}
+            </select>
+          </label>
           <label>What do you need?
             <textarea required name="message" rows={4} maxLength={3000} className={field} />
           </label>
@@ -76,7 +112,7 @@ export function ContactForm() {
         </fieldset>
         <p className="mt-3 text-sm" role="status">
           {!configured && 'Online submissions are currently unavailable. Please email us directly.'}
-          {status === 'saved' && 'Thank you. We received your website inquiry.'}
+          {status === 'saved' && 'Thank you. We received your inquiry.'}
           {status === 'error' && 'We couldn’t confirm receipt. Check your details and try again, or email us directly.'}
         </p>
       </form>

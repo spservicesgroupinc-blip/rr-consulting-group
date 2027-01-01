@@ -13,7 +13,7 @@ export function BookingSection() {
           </h2>
           <p className="mt-3 text-[var(--text-body)]">
             Pick a time that suits you and we’ll call or video chat — we’ll look at your business together, answer your
-            questions, and map out what a new website could do for you. No pressure, no obligation.
+            questions, and map out what a new website, app or AI automation could do for you. No pressure, no obligation.
           </p>
         </div>
         <div className="mt-8">

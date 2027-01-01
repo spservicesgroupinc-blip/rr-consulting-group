@@ -52,10 +52,11 @@ export function HeroSection() {
         <div className="rr-hero-inner">
           <div className="rr-hero-copy">
             <h1 className="font-display font-bold tracking-[-0.04em]">
-              Beautiful websites,<br />built for you from <span className="text-[#ffe0a1]">$250.</span>
+              Websites, mobile apps &<br /><span className="text-[#ffe0a1]">AI automations</span> — built for you.
             </h1>
             <p className="text-sm text-white sm:text-lg">
-              Your business owns the finished site. No monthly subscription.
+              From a $250 website to custom software and AI workflows. Your business owns the finished
+              work — no monthly subscription.
             </p>
             <div className="flex flex-wrap gap-3">
               <a href="#book" className="inline-flex h-12 items-center gap-2 rounded-lg bg-[#bd1839] px-5 text-sm font-semibold text-white hover:bg-[#a1112e]">
