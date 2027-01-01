@@ -26,7 +26,6 @@ export interface PowerUpAddon {
 }
 
 export const BRAND_ASSETS = {
-  logoPath: '/assets/aistudio/Gemini_Generated_Image_82e60c9f3832b288_87d0b6b9.jpeg',
   rfeScreenshot: '/assets/aistudio/Screenshot_2026-12-23_133224_055e5c56.png',
 };
 
@@ -178,7 +177,7 @@ export const LEGAL_DOCUMENTS: Record<
     sections: [
       {
         heading: '1. Built-to-Own Ownership',
-        body: 'Once your chosen RR Consulting Group Inc. package is paid in full, you retain 100% ownership of your custom domain, website source files, and brand assets. There are no mandatory monthly agency retainers or lock-in contracts.',
+        body: 'Once your chosen R² Development Group LLC package is paid in full, you retain 100% ownership of your custom domain, website source files, and brand assets. There are no mandatory monthly agency retainers or lock-in contracts.',
       },
       {
         heading: '2. Complimentary Live Previews',
@@ -196,11 +195,11 @@ export const LEGAL_DOCUMENTS: Record<
     sections: [
       {
         heading: '1. Information We Collect',
-        body: 'When you contact us, we store your name, email, business name if provided, and message in Google Sheets. We use Google Apps Script to email your inquiry to RR Consulting Group so we can respond.',
+        body: 'When you contact us, we store your name, email, business name if provided, and message in Google Sheets. We use Google Apps Script to email your inquiry to R² Development Group so we can respond.',
       },
       {
         heading: '2. Zero Data Resale',
-        body: 'RR Consulting Group Inc. never sells, rents, or distributes business contact information to third-party lead brokers or marketing networks.',
+        body: 'R² Development Group LLC never sells, rents, or distributes business contact information to third-party lead brokers or marketing networks.',
       },
       {
         heading: '3. Local Preference Storage',
@@ -214,7 +213,7 @@ export const LEGAL_DOCUMENTS: Record<
     sections: [
       {
         heading: '1. Year 1 Included Support',
-        body: 'All-In Starter, Local Growth, and Partner packages include Year 1 domain registration, SSL security, and high-speed hosting configured by RR Consulting Group Inc.',
+        body: 'All-In Starter, Local Growth, and Partner packages include Year 1 domain registration, SSL security, and high-speed hosting configured by R² Development Group LLC',
       },
       {
         heading: '2. Optional Year 2+ Care Pass',

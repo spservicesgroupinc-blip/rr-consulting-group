@@ -1,5 +1,5 @@
 /**
- * RR Consulting Group — website inquiries
+ * R² Development Group — website inquiries
  * 1. Paste into Code.gs in a new standalone project at script.google.com.
  * 2. Run setup() once as the owner and authorize Sheets, Mail and triggers.
  *    The execution log shows the private spreadsheet URL. Re-running is safe.
@@ -21,7 +21,7 @@ function setup() {
   try {
     const props = PropertiesService.getScriptProperties();
     const id = props.getProperty('RR_SHEET_ID');
-    const book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('RR Consulting Group — Website Inquiries');
+    const book = id ? SpreadsheetApp.openById(id) : SpreadsheetApp.create('R² Development Group — Website Inquiries');
     if (!id) props.setProperty('RR_SHEET_ID', book.getId());
     const sheet = book.getSheetByName(RR.sheet) ||
       (id ? book.insertSheet(RR.sheet) : book.getSheets()[0].setName(RR.sheet));
@@ -127,8 +127,8 @@ function notify_(sheet, rowNumber, row) {
     MailApp.sendEmail({
       to: RR.recipient,
       replyTo: String(row[2]),
-      subject: 'RR Consulting Group — Website inquiry',
-      name: 'RR Consulting Group',
+      subject: 'R² Development Group — Website inquiry',
+      name: 'R² Development Group',
       body: ['Name: ' + row[1], 'Email: ' + row[2], 'Business: ' + (row[3] || 'Not provided'),
         '', String(row[4]), '', 'Inquiry ID: ' + row[5]].join('\n')
     });

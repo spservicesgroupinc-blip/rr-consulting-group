@@ -21,7 +21,7 @@ export function Header({
         <a
           href="#top"
           className="inline-flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--brand-primary)] rounded-[10px]"
-          aria-label="RR Consulting Group home"
+          aria-label="R² Development Group home"
         >
           <BrandLogo size="md" />
         </a>

@@ -1,11 +1,11 @@
-﻿# Appointment Scheduler Setup Guide — RR Consulting Group Inc.
+﻿# Appointment Scheduler Setup Guide — R² Development Group LLC.
 
 This guide connects the booking form on your website to your own Google Calendar
 and Google Sheet. It takes about 15 minutes, costs nothing beyond your existing
 Google account, and does not require a developer for any later day-to-day change
 (hours, services, days off, price labels, etc.).
 
-> **Note for RR Consulting Group:** this scheduler is a separate, standalone
+> **Note for R² Development Group:** this scheduler is a separate, standalone
 > Apps Script project. It is unrelated to the existing contact-form script
 > (apps-script/Code.gs, which handles website inquiries). Do not paste this
 > file into that project - create a fresh one as described below.
@@ -35,7 +35,7 @@ Google Apps Script Web App  ──►  Google Sheet  (hours, services, settings,
 ## Part 1 — Create the backend spreadsheet
 
 1. Go to <https://sheets.new> to create a new Google Sheet. Name it something like
-   **RR Consulting Group Inc. — Scheduler** (this Sheet is private to you; customers never
+   **R² Development Group LLC. — Scheduler** (this Sheet is private to you; customers never
    see it).
 2. In the Sheet, click **Extensions → Apps Script**. A new tab opens with a
    default code file containing `function myFunction() {}`.
@@ -43,7 +43,7 @@ Google Apps Script Web App  ──►  Google Sheet  (hours, services, settings,
    backend file from your website project:
    **`google-apps-script/Code.gs`**.
 4. Click **Save** (the floppy-disk icon, or `Ctrl+S` / `Cmd+S`) and name the
-   project `RR Consulting Group Inc. Scheduler`.
+   project `R² Development Group LLC. Scheduler`.
 5. In the function dropdown at the top of the editor (next to "Debug"), choose
    **`setupSchedulerSheet`** and click **Run**.
 6. Google asks you to authorize the script (it is your own script, so this is
@@ -299,7 +299,7 @@ account or clear **Owner Email** and monitor the Bookings tab instead.
 
 - [ ] Five tabs exist with original names and headers (`Settings`, `Weekly Hours`,
       `Services`, `Blocked Dates`, `Bookings`).
-- [ ] `Settings` values are correct for RR Consulting Group Inc. (name, owner email,
+- [ ] `Settings` values are correct for R² Development Group LLC. (name, owner email,
       calendar ID, timezone, slot interval, notice hours, booking window, location).
 - [ ] `Weekly Hours` and `Services` reflect the real schedule, durations, buffers,
       and (optional) price labels.
@@ -311,5 +311,5 @@ account or clear **Owner Email** and monitor the Bookings tab instead.
       download, Google Calendar event, Bookings row, both emails, slot disappears).
 - [ ] The test booking was cleaned up (calendar event deleted, Bookings status
       updated).
-- [ ] RR Consulting Group Inc. knows how to add blocked dates, edit services/hours, and
+- [ ] R² Development Group LLC. knows how to add blocked dates, edit services/hours, and
       find bookings in the Sheet.

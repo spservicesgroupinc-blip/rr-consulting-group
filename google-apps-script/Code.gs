@@ -20,7 +20,7 @@
 // 1. BUSINESS DEFAULTS — customize this block for each client before pasting.
 // ============================================================================
 
-const DEFAULT_BUSINESS_NAME = 'RR Consulting Group Inc.';
+const DEFAULT_BUSINESS_NAME = 'R² Development Group LLC.';
 
 // New-booking alerts and the Reply-To on customer confirmations.
 const DEFAULT_OWNER_EMAIL = 'spservicesgroupinc@gmail.com';

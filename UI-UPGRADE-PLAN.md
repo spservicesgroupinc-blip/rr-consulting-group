@@ -1,4 +1,4 @@
-# RR Consulting Group: 3D and Animation Upgrade Plan
+# R² Development Group: 3D and Animation Upgrade Plan
 
 Based on commit `73a5484`. This is an upgrade of the existing site, not a rebuild.
 

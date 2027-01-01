@@ -35,7 +35,7 @@ export function LegalSheet({ docKey, onClose }: LegalSheetProps) {
         <div className="flex items-center justify-between border-b border-[var(--border-hairline)] px-5 py-4 sm:px-6">
           <div>
             <p className="text-xs text-[var(--text-muted)]">
-              RR Consulting Group Inc. · {doc.updated}
+              R² Development Group LLC · {doc.updated}
             </p>
             <h2
               id="legal-sheet-title"

@@ -2,7 +2,7 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ============================================================================
-   RR CONSULTING GROUP INC. — EDITORIAL LUXURY FOUR-LAYER DESIGN TOKENS
+   R² DEVELOPMENT GROUP LLC. — EDITORIAL LUXURY FOUR-LAYER DESIGN TOKENS
    Dark-First Drama (#0B0D12 -> #151923 -> #1C2230, "Double the Distance")
    + Warm Alabaster Light Mode (#F9F8F6 -> #FFFFFF)
    ============================================================================ */
@@ -36,7 +36,7 @@
   --brand-pressed: var(--brand-700);
   --brand-tint: rgba(196, 30, 58, 0.08);
 
-  /* RR Brass Gold Architectural Hairline (from logo & rate sheet) */
+  /* Brass Gold Architectural Hairline (from logo & rate sheet) */
   --gold-rule: #b88622;
   --gold-tint: rgba(184, 134, 34, 0.09);
   --gold-text: #8b6211;
@@ -157,27 +157,6 @@
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
-}
-
-/* Uploaded RR Logo Adaptive Blend:
-   In light mode, brightness/contrast lift guarantees JPEG background is true #FFFFFF so multiply dissolves cleanly.
-   In dark mode, invert(1) + hue-rotate(180deg) turns white->black (which disappears via lighten),
-   turns black lettering->crisp alabaster white, and preserves crimson red + brass gold hues. */
-.rr-logo-adaptive {
-  mix-blend-mode: multiply;
-  transition: filter 320ms var(--ease-spring), opacity 320ms var(--ease-spring);
-}
-
-.rr-logo-adaptive img {
-  filter: contrast(1.08) brightness(1.05);
-}
-
-.dark .rr-logo-adaptive {
-  mix-blend-mode: lighten;
-}
-
-.dark .rr-logo-adaptive img {
-  filter: contrast(1.18) brightness(1.06) invert(1) hue-rotate(180deg);
 }
 
 /* ============================================================================

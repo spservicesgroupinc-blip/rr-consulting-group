@@ -18,7 +18,7 @@ export default function App() {
     <>
       <header className="sticky top-0 z-30 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]">
         <div className="mx-auto flex h-14 max-w-7xl items-center justify-between px-4 sm:h-16 sm:px-8">
-          <a href="#top" aria-label="RR Consulting Group home"><BrandLogo size="sm" /></a>
+          <a href="#top" aria-label="R² Development Group home"><BrandLogo size="sm" /></a>
           <div className="flex items-center gap-2">
             <a href="#book"
               className="inline-flex h-10 items-center rounded-lg bg-[var(--brand-primary)] px-4 text-sm font-semibold text-white transition-colors hover:bg-[var(--brand-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--brand-primary)] sm:h-9 sm:px-3.5">
@@ -37,7 +37,7 @@ export default function App() {
         <ContactForm />
       </main>
       <footer className="mx-auto flex max-w-5xl flex-wrap justify-between gap-2 border-t border-[var(--border-hairline)] px-5 py-6 text-xs text-[var(--text-muted)]">
-        <span>© {new Date().getFullYear()} RR Consulting Group Inc.</span>
+        <span>© {new Date().getFullYear()} R² Development Group LLC</span>
         <button onClick={() => setPrivacy(true)}>Privacy policy</button>
       </footer>
       <LegalSheet docKey={privacy ? 'privacy' : null} onClose={() => setPrivacy(false)} />

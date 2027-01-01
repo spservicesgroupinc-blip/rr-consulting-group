@@ -18,7 +18,7 @@ export interface InvestmentBreakdown {
 
 /**
  * Calculates transparent Year 1 investment and optional Year 2 renewal costs
- * based strictly on RR Consulting Group's published Rate Sheet.
+ * based strictly on R² Development Group's published Rate Sheet.
  */
 export function calculateInvestment(
   packageId: PackageId,

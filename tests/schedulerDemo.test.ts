@@ -29,7 +29,7 @@ test('demo mode activates for the placeholder URL and reports sample data', asyn
   const config = await getConfig();
   assert.equal(config.ok, true);
   if (!config.ok) return;
-  assert.equal(config.data.businessName, 'RR Consulting Group Inc.');
+  assert.equal(config.data.businessName, 'R² Development Group LLC.');
   assert.equal(config.data.timezone, 'America/Indiana/Indianapolis');
   assert.equal(config.data.services.length, 3);
   assert.ok(config.data.openDays.includes(1));

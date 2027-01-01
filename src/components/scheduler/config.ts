@@ -186,7 +186,7 @@ export async function createBooking(input: BookingInput): Promise<SchedulerResul
 /* ---------------------------------------------------------------------- */
 
 const DEMO_TIMEZONE = 'America/Indiana/Indianapolis';
-const DEMO_BUSINESS_NAME = 'RR Consulting Group Inc.';
+const DEMO_BUSINESS_NAME = 'R² Development Group LLC.';
 const DEMO_LOCATION = 'Phone or video call';
 
 const DEMO_SERVICES: SchedulerService[] = [
