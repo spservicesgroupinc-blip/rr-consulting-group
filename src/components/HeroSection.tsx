@@ -15,6 +15,14 @@ export function HeroSection() {
   const [paused, setPaused] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
   const [ready, setReady] = useState<boolean[]>([]);
 
+  function finishSlide(index: number, loaded: boolean) {
+    setReady(current => {
+      const next = [...current];
+      next[index] = loaded;
+      return next;
+    });
+  }
+
   function show(index: number) {
     if (active === index) return;
     setPrevious(active);
@@ -37,13 +45,10 @@ export function HeroSection() {
         <div className="rr-hero-images" aria-hidden="true">
           {slides.map((slide, i) => (
             <div key={slide.src} className={i === active ? 'is-current' : i === previous ? 'is-previous' : ''}>
-              <img alt="" src={slide.src} className={slide.portrait ? 'rr-hero-portrait' : undefined}
+              <img alt="" src={i === 0 || ready[i - 1] !== undefined ? slide.src : undefined} className={slide.portrait ? 'rr-hero-portrait' : undefined}
                 fetchPriority={i === 0 ? 'high' : 'low'}
-                onLoad={() => setReady(current => {
-                  const next = [...current];
-                  next[i] = true;
-                  return next;
-                })}
+                onError={() => finishSlide(i, false)}
+                onLoad={() => finishSlide(i, true)}
                 style={slide.portrait ? undefined : { objectPosition: slide.position }}
               />
             </div>
